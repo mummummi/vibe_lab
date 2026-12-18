@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이브 실습실 · AI로 만드는 우리 반 수업 도우미</title>
+<meta name="claude:search" content="초등 교사 연수용 실습 안내 사이트. 장마다 복사해서 쓰는 프롬프트, 수업 게임 프롬프트 만들기 칸, GitHub Pages 배포 단계 체크, 막혔을 때 쓰는 문장, 예비 물고기 게임 코드를 담았습니다. 왼쪽 목차로 0~9장을 넘기며 레벨을 올리는 크림색 바탕의 교재형 웹페이지입니다.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+
+:root{
+  --bg:#FAF6EF; --paper:#FFFFFF; --ink:#1F2A44; --muted:#5E677A; --line:#ECE5D8;
+  --navy:#17325E; --navy2:#22457F; --orange:#E07A2E; --orange-soft:#FDEEDC; --orange-ink:#8A4310;
+  --lav:#EEEBFB; --lav-ink:#4B3BA0; --sky:#E8F0FB; --mint:#E3F3EC; --mint-ink:#145C38; --rose:#FCE8E6; --rose-ink:#9B231C;
+  --c0:#E9ECF1; --c1:#FCE3DF; --c2:#E3ECFB; --c3:#E3ECFB; --c4:#E3ECFB; --c5:#DDF2EE; --c6:#DDF2EE; --c7:#DDF2EE; --c8:#DDF2EE; --c9:#E6F3DC;
+  --r:18px; --fs:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fs)}
+body{font-family:'Noto Sans KR',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+/* header */
+header{position:sticky;top:0;z-index:30;height:60px;background:rgba(250,246,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px}
+.logo{font-weight:900;font-size:1.25rem;color:var(--navy);letter-spacing:-.5px}
+.logo span{color:var(--orange)}
+.htitle{font-size:.95rem;font-weight:700;color:var(--ink);padding-left:14px;border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hgap{flex:1}
+.btn-present{background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:700;font-size:.9rem}
+.lv{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.lvbar{width:120px;height:8px;background:#E6DFD1;border-radius:999px;overflow:hidden}
+.lvbar i{display:block;height:100%;width:0;background:var(--orange);transition:width .3s}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:1rem}
+
+/* layout */
+.wrap{display:grid;grid-template-columns:270px 1fr;min-height:calc(100vh - 60px)}
+nav.side{border-right:1px solid var(--line);padding:26px 18px 40px;position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto}
+.grp{font-size:.75rem;color:var(--muted);font-weight:700;margin:18px 10px 6px}
+.grp:first-child{margin-top:0}
+.nav-a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;text-decoration:none;font-size:.95rem;color:#3A4459}
+.nav-a:hover{background:#F2ECE1}
+.nav-a .no{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:.8rem;font-weight:900;color:var(--navy);flex:none}
+.nav-a.cur{background:#fff;box-shadow:0 1px 0 var(--line),0 4px 14px rgba(0,0,0,.04);color:var(--navy);font-weight:700}
+.nav-a.cur .no{background:var(--navy)!important;color:#fff}
+.nav-a .ok{margin-left:auto;font-size:.8rem;color:var(--mint-ink);display:none}
+.nav-a.done .ok{display:inline}
+main{padding:44px 56px 80px;max-width:1180px}
+.ch{display:none}
+.ch.on{display:block;animation:fade .3s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* chapter head */
+.chead{display:flex;gap:22px;align-items:flex-start;margin-bottom:26px}
+.bigno{font-size:4.2rem;font-weight:900;line-height:.95;color:var(--navy2);letter-spacing:-2px}
+.chead .lvchip{display:inline-block;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:8px}
+.chead h1{font-size:2rem;font-weight:900;line-height:1.25;letter-spacing:-.5px}
+.chead p.sub{color:var(--muted);margin-top:8px;font-size:1.02rem}
+.done-btn{margin-left:auto;flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;color:var(--ink);display:flex;align-items:center;gap:8px}
+.done-btn::before{content:"";width:14px;height:14px;border-radius:50%;border:2px solid #C7BFAF}
+.done-btn.on{background:var(--mint);border-color:#BFE3CF;color:var(--mint-ink)}
+.done-btn.on::before{background:var(--mint-ink);border-color:var(--mint-ink)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;margin-bottom:34px}
+.eyebrow{font-size:.8rem;font-weight:900;letter-spacing:2px;color:var(--orange-ink);display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.eyebrow::before{content:"";width:28px;height:3px;background:var(--orange)}
+.hero h1{font-size:2.8rem;font-weight:900;line-height:1.2;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,#FBD9B8 62%)}
+.hero p{color:var(--muted);margin-top:14px;font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 12px;font-size:.85rem;text-decoration:none;color:var(--ink)}
+.chip b{font-size:.72rem;padding:1px 6px;border-radius:6px;color:var(--navy)}
+.art{background:#fff;border-radius:26px;padding:18px;box-shadow:0 10px 30px rgba(40,30,10,.08)}
+
+/* blocks */
+h2.sec{font-size:1.3rem;font-weight:900;margin:38px 0 14px;display:flex;align-items:center;gap:10px}
+h2.sec::before{content:"";width:5px;height:22px;border-radius:3px;background:var(--orange)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.card h3{font-size:1.05rem;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.card p,.card li{color:var(--muted);font-size:.95rem}
+.steps{display:flex;flex-direction:column;gap:12px}
+.step{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;align-items:flex-start}
+.step .n{flex:none;width:32px;height:32px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:.95rem}
+.step h3{font-size:1.02rem;font-weight:900}
+.step p{color:var(--muted);font-size:.93rem}
+.step .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.twocol{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+.note{border-radius:var(--r);padding:16px 18px;font-size:.95rem}
+.note b{display:block;margin-bottom:4px}
+.note.warn{background:var(--orange-soft);color:var(--orange-ink)}
+.note.info{background:var(--sky);color:var(--navy)}
+.note.ok{background:var(--mint);color:var(--mint-ink)}
+.q{background:var(--lav);border-radius:var(--r);padding:16px 20px}
+.q small{display:block;font-size:.75rem;font-weight:900;color:var(--lav-ink);margin-bottom:4px}
+.q p{font-weight:900;font-size:1.05rem;color:var(--ink)}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:#fff;text-decoration:none;border:0;border-radius:12px;padding:9px 16px;font-weight:700;font-size:.9rem}
+.go.light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.go.orange{background:var(--orange)}
+.small{font-size:.85rem;color:var(--muted)}
+
+/* table */
+table.t{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:.93rem}
+.t th{background:#F4EFE5;text-align:left;padding:10px 14px;font-weight:700;color:var(--ink)}
+.t td{padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.t td:first-child{font-weight:700;color:var(--navy)}
+
+/* code */
+.code{position:relative;background:#14213D;color:#E6EEFB;border-radius:var(--r);padding:48px 22px 20px;font-size:.88rem;line-height:1.7;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,'Noto Sans KR',monospace;max-height:520px;overflow:auto}
+.code.prompt{font-family:'Noto Sans KR',sans-serif;font-size:.95rem}
+.copy{position:absolute;top:10px;right:10px;background:var(--orange);color:#fff;border:0;border-radius:9px;padding:6px 12px;font-size:.8rem;font-weight:700}
+.copy.ok{background:var(--mint-ink)}
+.code-wrap{position:relative}
+.code-wrap .copy{position:absolute;z-index:2}
+.tabs{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* builder */
+.builder{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:start}
+.form{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.form label{font-size:.85rem;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.form input[type=text],.form textarea,.form select{font-family:inherit;font-size:.92rem;border:1px solid #DDD5C6;border-radius:10px;padding:8px 10px;background:#FFFDF9;color:var(--ink)}
+.form textarea{resize:vertical;min-height:60px}
+.tog{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:500!important}
+.tog input{width:18px;height:18px;accent-color:var(--navy)}
+
+/* tests */
+.test{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.test .body{flex:1}
+.test h3{font-size:1rem;font-weight:900}
+.test p{font-size:.92rem;color:var(--muted)}
+.pf{display:flex;gap:6px;flex:none}
+.pf button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:.85rem;color:var(--muted)}
+.pf button.p.on{background:var(--mint);color:var(--mint-ink);border-color:#BFE3CF}
+.pf button.f.on{background:var(--rose);color:var(--rose-ink);border-color:#F3C3BE}
+
+/* details */
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 18px}
+details+details{margin-top:10px}
+summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--orange);font-weight:900}
+details[open] summary::after{content:"－"}
+details .dbody{margin-top:10px;color:var(--muted);font-size:.93rem}
+
+/* prev/next */
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:48px;padding-top:24px;border-top:1px solid var(--line)}
+.pn a{display:block;border-radius:var(--r);padding:16px 20px;text-decoration:none;background:#fff;border:1px solid var(--line)}
+.pn a small{display:block;font-size:.8rem;color:var(--muted)}
+.pn a b{font-size:1.02rem}
+.pn a.next{background:var(--navy);color:#fff;text-align:right;border-color:var(--navy)}
+.pn a.next small{color:#C9D6EE}
+.pn a.hide{visibility:hidden}
+
+footer{border-top:1px solid var(--line);text-align:center;padding:22px;font-size:.82rem;color:var(--muted)}
+
+/* preview */
+.pv{position:fixed;inset:0;background:rgba(20,30,50,.55);z-index:60;display:flex;align-items:center;justify-content:center;padding:20px}
+.pv[hidden]{display:none}
+.pv-box{background:#fff;border-radius:20px;width:min(900px,100%);height:min(720px,100%);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pv-bar{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line)}
+.pv-bar button{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:700}
+.pv-box iframe{flex:1;border:0;width:100%}
+.peek{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#EAF5F1,#FDEEDC);border-radius:var(--r);padding:18px 22px;margin:10px 0 14px}
+.peek .bear{font-size:3rem;animation:bob2 2.4s ease-in-out infinite}
+@keyframes bob2{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+/* present mode */
+body.present{--fs:20px}
+body.present nav.side{display:none}
+body.present .wrap{grid-template-columns:1fr}
+body.present main{margin:0 auto;max-width:1300px}
+.endbar{display:none;position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:40;background:rgba(23,50,94,.92);color:#fff;border-radius:999px;padding:6px 8px;gap:6px;align-items:center;font-size:14px}
+body.present .endbar{display:flex}
+.endbar button{background:transparent;color:#fff;border:0;padding:6px 12px;border-radius:999px;font-size:14px}
+.endbar button:hover{background:rgba(255,255,255,.15)}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none;z-index:50}
+.toast.on{opacity:1}
+
+@media (max-width:900px){
+  .wrap{grid-template-columns:1fr}
+  nav.side{position:fixed;left:0;top:60px;width:280px;background:var(--bg);z-index:25;transform:translateX(-100%);transition:transform .25s;box-shadow:6px 0 20px rgba(0,0,0,.08)}
+  nav.side.open{transform:none}
+  .menu-btn{display:block}
+  main{padding:28px 18px 60px}
+  .hero,.twocol,.builder,.grid2,.grid3{grid-template-columns:1fr}
+  .htitle,.lvbar{display:none}
+  .bigno{font-size:3rem}
+}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.links{display:flex;flex-wrap:wrap;gap:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.tagl{margin-top:8px;font-size:.85rem!important;font-weight:700;color:var(--navy)!important}
+.flowh{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.flowh div{flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.flowh div.hot{background:var(--navy);border-color:var(--navy);color:#fff}
+.flowh b{display:block;font-size:1rem}
+.flowh span{font-size:.88rem;color:var(--muted)}
+.flowh div.hot span{color:#D3E0F5}
+.flowh i{display:grid;place-items:center;font-style:normal;font-weight:900;color:var(--orange);font-size:1.4rem}
+label.step{user-select:none}
+.addr{margin-top:12px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 18px;font-weight:900;font-size:1.15rem;word-break:break-all}
+.qbtn,.way,.ox{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:16px 18px;font-size:.95rem;color:var(--ink)}
+.qbtn span,.way span{color:var(--muted);font-size:.9rem}
+.qbtn.on{border-color:var(--mint-ink);background:var(--mint)}
+.qbtn.on b::before{content:"✔ ";color:var(--mint-ink)}
+.way.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.way.on span{color:#D3E0F5}
+.ox span{font-weight:700}
+.ox em{display:none;font-style:normal;font-weight:900;font-size:.92rem}
+.ox.show em{display:block}
+.ox.show.o{border-color:var(--mint-ink);background:var(--mint)}.ox.show.o em{color:var(--mint-ink)}
+.ox.show.x{border-color:#F3C3BE;background:var(--rose)}.ox.show.x em{color:var(--rose-ink)}
+.ox::after{content:"눌러서 정답 보기";font-size:.78rem;color:var(--muted)}
+.ox.show::after{content:none}
+.timebar{display:flex;border-radius:12px;overflow:hidden;min-height:48px;font-size:.88rem;font-weight:700;color:#fff}
+.timebar div{display:grid;place-items:center;text-align:center;padding:4px}
+</style>
+</head>
+<body>
+<header>
+  <button class="menu-btn" id="menuBtn" aria-label="메뉴 열기">☰</button>
+  <div class="logo">바이브<span>·</span>실습실</div>
+  <div class="htitle">AI로 만드는 우리 반 수업 도우미 · 4–6차시</div>
+  <div class="hgap"></div>
+  <button class="btn-present" id="presentBtn">🖥 발표 모드</button>
+  <div class="lv">레벨 <div class="lvbar"><i id="lvfill"></i></div><b id="lvtxt">0 / 9</b></div>
+</header>
+
+<div class="wrap">
+<nav class="side" id="side">
+  <div class="grp">준비</div>
+  <a class="nav-a" href="#ch-0" data-i="0"><span class="no" style="background:var(--c0)">0</span>시작하기<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-1" data-i="1"><span class="no" style="background:var(--c1)">1</span>이론 한눈에<span class="ok">✔</span></a>
+  <div class="grp">4차시 · AI 툴로 바이브코딩</div>
+  <a class="nav-a" href="#ch-2" data-i="2"><span class="no" style="background:var(--c2)">2</span>실습 1 같은 프롬프트<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-3" data-i="3"><span class="no" style="background:var(--c3)">3</span>실습 2 고쳐 줘<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-4" data-i="4"><span class="no" style="background:var(--c4)">4</span>실습 3·4 저장·배포<span class="ok">✔</span></a>
+  <div class="grp">5차시 · 게임형 수업 도구</div>
+  <a class="nav-a" href="#ch-5" data-i="5"><span class="no" style="background:var(--c5)">5</span>좋은 수업 도구<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-6" data-i="6"><span class="no" style="background:var(--c6)">6</span>실습 5 수업 게임<span class="ok">✔</span></a>
+  <div class="grp">6차시 · 내 수업, 내 도우미</div>
+  <a class="nav-a" href="#ch-7" data-i="7"><span class="no" style="background:var(--c7)">7</span>실습 6·7 설계·만들기<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-8" data-i="8"><span class="no" style="background:var(--c8)">8</span>실습 8 패들렛 공유<span class="ok">✔</span></a>
+  <div class="grp">정리</div>
+  <a class="nav-a" href="#ch-9" data-i="9"><span class="no" style="background:var(--c9)">9</span>연수가 끝나도<span class="ok">✔</span></a>
+</nav>
+
+<main id="main">
+
+<!-- ================= 0 시작하기 ================= -->
+<section class="ch" id="c-0" data-i="0" data-name="시작하기">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">2026 AI·디지털 교육혁신 역량강화연수 · 4–6차시</div>
+      <h1>말로 만들고, 고치고,<br><em>우리 반에 나눠 주는</em> 수업 도우미</h1>
+      <p>오전에 만든 물고기 게임에서 출발해, 배움이 들어간 수업 게임을 만들고 내 주소로 학생에게 나눠 줍니다.</p>
+      <div class="chips">
+        <a class="chip" href="#ch-1"><b style="background:var(--c1)">LV.1</b>이론</a>
+        <a class="chip" href="#ch-2"><b style="background:var(--c2)">LV.2</b>같은 프롬프트</a>
+        <a class="chip" href="#ch-3"><b style="background:var(--c3)">LV.3</b>고쳐 줘</a>
+        <a class="chip" href="#ch-4"><b style="background:var(--c4)">LV.4</b>GitHub 배포</a>
+        <a class="chip" href="#ch-5"><b style="background:var(--c5)">LV.5</b>좋은 도구</a>
+        <a class="chip" href="#ch-6"><b style="background:var(--c6)">LV.6</b>수업 게임</a>
+        <a class="chip" href="#ch-7"><b style="background:var(--c7)">LV.7</b>내 수업</a>
+        <a class="chip" href="#ch-8"><b style="background:var(--c8)">LV.8</b>공유</a>
+        <a class="chip" href="#ch-9"><b style="background:var(--c9)">LV.9</b>그다음</a>
+      </div>
+    </div>
+    <div class="art">
+      <svg viewBox="0 0 440 300" role="img" aria-label="말풍선으로 부탁하면 AI가 물고기 게임을 만들고, 주소 QR로 학생 태블릿에 나눠 주는 그림" style="width:100%;height:auto;display:block">
+        <rect width="440" height="300" rx="20" fill="#FDF3E6"/>
+        <rect x="22" y="34" width="150" height="72" rx="16" fill="#fff" stroke="#E6DFD1" stroke-width="2"/>
+        <polygon points="50,104 70,104 52,122" fill="#fff" stroke="#E6DFD1" stroke-width="2"/>
+        <rect x="38" y="52" width="104" height="10" rx="5" fill="#17325E"/><rect x="38" y="70" width="118" height="8" rx="4" fill="#C9D3E3"/><rect x="38" y="84" width="80" height="8" rx="4" fill="#C9D3E3"/>
+        <rect x="150" y="128" width="170" height="130" rx="18" fill="#1C2333"/>
+        <rect x="162" y="140" width="146" height="106" rx="10" fill="#36B5E5"/>
+        <circle cx="190" cy="168" r="4" fill="#fff" opacity=".5"/><circle cx="290" cy="226" r="5" fill="#fff" opacity=".5"/>
+        <circle cx="270" cy="168" r="15" fill="#FFF3B0" stroke="#F5A623" stroke-width="3"/><text x="270" y="173" font-size="12" font-weight="900" text-anchor="middle" fill="#5A3D00">3/5</text>
+        <circle cx="282" cy="218" r="15" fill="#FFF3B0" stroke="#F5A623" stroke-width="3"/><text x="282" y="223" font-size="12" font-weight="900" text-anchor="middle" fill="#5A3D00">2/5</text>
+        <ellipse cx="212" cy="200" rx="22" ry="17" fill="#FF8A3D"/><polygon points="192,200 176,188 176,212" fill="#FF8A3D"/><circle cx="222" cy="195" r="5" fill="#fff"/><circle cx="223" cy="195" r="2.5" fill="#222"/>
+        <path d="M98 128 C 98 170, 120 190, 146 192" stroke="#E07A2E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <rect x="340" y="40" width="80" height="80" rx="12" fill="#fff" stroke="#E6DFD1" stroke-width="2"/>
+        <g fill="#17325E"><rect x="352" y="52" width="18" height="18"/><rect x="390" y="52" width="18" height="18"/><rect x="352" y="90" width="18" height="18"/><rect x="378" y="78" width="8" height="8"/><rect x="394" y="94" width="10" height="10"/><rect x="378" y="98" width="8" height="8"/></g>
+        <path d="M330 150 C 360 150, 380 140, 380 124" stroke="#E07A2E" stroke-width="5" fill="none" stroke-linecap="round" stroke-dasharray="2 10"/>
+        <text x="380" y="140" font-size="13" font-weight="900" text-anchor="middle" fill="#8A4310">내 주소</text>
+        <text x="96" y="150" font-size="13" font-weight="900" text-anchor="middle" fill="#8A4310">말로 부탁</text>
+        <text x="235" y="280" font-size="13" font-weight="900" text-anchor="middle" fill="#17325E">배움이 들어간 수업 게임</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2 class="sec">오후 시작 전, 네 가지 준비</h2>
+  <div class="steps" id="prepSteps">
+    <label class="step"><input type="checkbox" hidden><span class="n">1</span><div><h3>Google 계정 로그인</h3><p>크롬에서 로그인 → Gemini를 바로 쓸 수 있어요. 학교 계정이 막혀 있으면 개인 계정으로.</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">2</span><div><h3>AI 도구 하나 열어 두기</h3><p>Gemini · ChatGPT · Claude 중 편한 것 하나. 가입 없이 바로 쓰려면 Gemini.</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">3</span><div><h3>GitHub 로그인</h3><p>가입 · 이메일 인증까지 미리. 4차시에 내 게임 주소를 만들어요.</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">4</span><div><h3>패들렛 열기</h3><p>질문 · 선택(A·B·C) · 만든 도구를 올리는 곳이에요.</p></div></label>
+  </div>
+  <p class="small" style="margin-top:8px">카드를 누르면 체크돼요.</p>
+
+  <h2 class="sec">바로 가기</h2>
+  <div class="links">
+    <a class="go" href="https://padlet.com/cshes/ai-4-5-6-s026ah87t7dzqh5dt4ws" target="_blank" rel="noopener">📌 오후 패들렛</a>
+    <a class="go light" href="https://gemini.google.com" target="_blank" rel="noopener">✨ Gemini</a>
+    <a class="go light" href="https://chatgpt.com" target="_blank" rel="noopener">💬 ChatGPT</a>
+    <a class="go light" href="https://claude.ai" target="_blank" rel="noopener">🟠 Claude</a>
+    <a class="go light" href="https://github.com/signup" target="_blank" rel="noopener">🐙 GitHub 가입</a>
+    <a class="go light" href="https://github.com/new" target="_blank" rel="noopener">➕ GitHub 새 저장소</a>
+    <a class="go light" href="https://mummummi.github.io/weekly/" target="_blank" rel="noopener">🐾 주간 멈뭄미</a>
+  </div>
+  <div class="note info" style="margin-top:16px"><b>이 페이지 쓰는 법</b>회색 상자의 [복사] 버튼으로 프롬프트를 복사해 AI에 붙여 넣으세요. 각 장을 마치면 오른쪽 위 [다 했어요]를 눌러 레벨을 올려요.</div>
+</section>
+
+<!-- ================= 1 이론 ================= -->
+<section class="ch" id="c-1" data-i="1" data-name="이론 한눈에">
+  <div class="chead"><div class="bigno">01</div><div><span class="lvchip" style="background:var(--c1)">LV.1 · 이해하기</span><h1>AI 시대, 왜 바이브코딩일까</h1><p class="sub">정답을 아는 힘보다, AI가 낸 답을 판단하는 힘</p></div><button class="done-btn" data-done="1">다 했어요</button></div>
+
+  <h2 class="sec">같은 AI, 정반대의 쓰임</h2>
+  <table class="t">
+    <tr><th style="width:18%"></th><th>❌ 부정행위</th><th>✅ AI 활용능력</th></tr>
+    <tr><td>판단</td><td>AI에게 정답을 통째로 맡긴다</td><td>무엇을 맡길지 사람이 정한다</td></tr>
+    <tr><td>공개</td><td>숨기고 쓴다</td><td>쓴 사실과 방법을 드러낸다</td></tr>
+    <tr><td>검증</td><td>나온 답을 그대로 옮긴다</td><td>써 보고 틀린 곳을 고친다</td></tr>
+    <tr><td>책임</td><td>들키지 않으면 끝</td><td>결과에 대한 책임은 사람이 진다</td></tr>
+  </table>
+
+  <h2 class="sec">AI 활용능력 4가지 → 오늘 오후의 실습</h2>
+  <div class="grid2">
+    <div class="card"><h3>01 맡길 일 정하기</h3><p>수업의 어느 장면을 AI·디지털에 맡길지 고른다</p><p class="tagl">→ 5차시 목표 먼저 · 6차시 세 갈래 길</p></div>
+    <div class="card"><h3>02 정확히 지시하기</h3><p>학년·목표·게임 틀·규칙·화면을 말로 설명한다</p><p class="tagl">→ 실습 1 · 프롬프트 5요소 · 실습 5</p></div>
+    <div class="card"><h3>03 결과 검증하기</h3><p>"완성했습니다"를 믿지 않고, 써 보고 정답을 확인한다</p><p class="tagl">→ 실습 2 고쳐 줘 · 실습 5 정답 확인</p></div>
+    <div class="card"><h3>04 책임과 윤리</h3><p>학생 정보는 넣지 않고, 공개 주소는 신중하게</p><p class="tagl">→ 공개 저장소 · 개인정보 퀴즈</p></div>
+  </div>
+
+  <h2 class="sec">바이브코딩은 '대화'로 만드는 순환</h2>
+  <div class="flowh">
+    <div><b>💬 말하기</b><span>만들고 싶은 것을 우리말로</span></div><i>›</i>
+    <div><b>🤖 AI가 만들기</b><span>코드를 쓰고 화면을 보여 줌</span></div><i>›</i>
+    <div><b>▶️ 써 보기</b><span>직접 눌러 보기</span></div><i>›</i>
+    <div class="hot"><b>🔧 고쳐 줘</b><span>마음에 안 드는 곳을 다시 말하기</span></div>
+  </div>
+  <div class="note warn" style="margin-top:16px"><b>신진서 9단의 비결도 같았어요</b>AI를 스승으로 삼되 정답으로 믿지 않고, 판단은 사람이 했어요. AI에게 답을 받아 적은 사람이 아니라, AI로 배우고 스스로 판단한 사람이 AI를 이겼습니다.</div>
+</section>
+
+<!-- ================= 2 실습 1 ================= -->
+<section class="ch" id="c-2" data-i="2" data-name="실습 1 같은 프롬프트">
+  <div class="chead"><div class="bigno">02</div><div><span class="lvchip" style="background:var(--c2)">LV.2 · 4차시</span><h1>실습 1 같은 프롬프트, 다른 AI</h1><p class="sub">오전 물고기 게임을 내가 고른 AI에게 부탁하고, 오전 게임·옆 선생님 게임과 비교해요 · 10분</p></div><button class="done-btn" data-done="2">다 했어요</button></div>
+
+  <div class="twocol">
+    <div>
+      <div class="code-wrap"><button class="copy" data-copyfrom="pFish">복사</button><div class="code prompt" id="pFish">초등학생이 하는 '물고기 키우기' 게임을 HTML 파일 하나로 만들어 줘.
+· 방향키나 화면 터치로 물고기를 움직인다
+· 먹이를 먹으면 물고기가 조금씩 커지고 점수가 오른다
+· 뜰채가 돌아다니고, 닿으면 게임이 끝난다
+· 밝은 바다 배경, 큰 글씨, [다시 하기] 버튼
+· 바로 실행해 볼 수 있게 미리보기로 보여 줘</div></div>
+      <p class="small" style="margin-top:8px">오전에 쓴 프롬프트가 있다면 그것을 써도 좋아요.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>프롬프트 복사</h3><p>왼쪽 [복사] 버튼</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>내가 고른 AI 하나에 붙여 넣기</h3><p>Gemini는 입력창 [도구] › Canvas를 켜면 바로 실행돼요</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>만들어진 게임 해 보기</h3><p>방향키·터치로 움직여 보기</p></div></div>
+      <div class="step"><span class="n">4</span><div><h3>비교하기</h3><p>오전 캔바 게임, 옆 선생님(다른 AI) 게임과 무엇이 같고 달랐나요?</p></div></div>
+    </div>
+  </div>
+
+  <h2 class="sec">비교해 보기</h2>
+  <div class="grid3">
+    <div class="card"><h3>🎨 생김새</h3><p>배경, 물고기 모양, 글씨 크기</p></div>
+    <div class="card"><h3>🕹️ 규칙</h3><p>뜰채 속도, 커지는 정도처럼 <b>말하지 않은 부분</b>은 AI가 알아서 정해요</p></div>
+    <div class="card"><h3>🐞 오류</h3><p>한쪽은 바로 되고, 한쪽은 안 움직이기도</p></div>
+  </div>
+  <div class="q" style="margin-top:16px"><small>생각해 보기</small><p>프롬프트에 적지 않은 것은 AI가 마음대로 채운다 → 그래서 "고쳐 줘"가 필요해요</p></div>
+  <div class="note info" style="margin-top:12px"><b>AI 도구 메뉴 이름</b>Gemini는 Canvas, ChatGPT는 캔버스, Claude는 아티팩트로 오른쪽에 바로 실행돼요. 메뉴 이름은 바뀔 수 있어요.</div>
+</section>
+
+<!-- ================= 3 실습 2 ================= -->
+<section class="ch" id="c-3" data-i="3" data-name="실습 2 고쳐 줘">
+  <div class="chead"><div class="bigno">03</div><div><span class="lvchip" style="background:var(--c3)">LV.3 · 4차시</span><h1>실습 2 "고쳐 줘" 미션</h1><p class="sub">하나씩 · 구체적으로 · 본 대로 · 나머지는 그대로 · 8분</p></div><button class="done-btn" data-done="3">다 했어요</button></div>
+
+  <div class="tabs"><button class="on" data-t="lv1">LEVEL 1 꾸미기</button><button data-t="lv2">LEVEL 2 규칙</button><button data-t="lv3">LEVEL 3 집에서</button></div>
+  <div data-pane="lv1"><div class="code-wrap"><button class="copy" data-copyfrom="pL1">복사</button><div class="code prompt" id="pL1">물고기를 주황색 열대어로, 배경에 산호와 거품을 넣어 줘. 다른 부분은 그대로 두고 이것만 바꿔 줘.</div></div></div>
+  <div data-pane="lv2" hidden><div class="code-wrap"><button class="copy" data-copyfrom="pL2">복사</button><div class="code prompt" id="pL2">60초 제한 시간을 넣고, 끝나면 '최종 크기'와 점수를 크게 보여 줘. 다른 부분은 그대로 둬.</div></div></div>
+  <div data-pane="lv3" hidden><div class="code-wrap"><button class="copy" data-copyfrom="pL3">복사</button><div class="code prompt" id="pL3">황금 먹이를 하나 더 넣어 줘. 먹으면 한 번에 크게 커지게. 다른 부분은 그대로 둬.</div></div><p class="small" style="margin-top:6px">뜰채 2개, 상어, 무지개 먹이… 내 아이디어로 바꿔 보세요.</p></div>
+
+  <h2 class="sec">내 "고쳐 줘" 문장 만들기</h2>
+  <div class="builder">
+    <div class="form">
+      <label>무엇을? <input type="text" id="fWhat" value="뜰채 속도"></label>
+      <label>어떻게 바꿀까? <input type="text" id="fHow" value="지금의 절반으로 느리게"></label>
+      <label>지금 본 문제(있다면) <input type="text" id="fSaw" placeholder="예) 시작을 눌러도 물고기가 안 움직여"></label>
+      <label class="tog"><input type="checkbox" id="fKeep" checked>"다른 부분은 그대로" 붙이기</label>
+    </div>
+    <div class="code-wrap"><button class="copy" data-copyfrom="fOut">복사</button><div class="code prompt" id="fOut"></div></div>
+  </div>
+
+  <h2 class="sec">막혔을 때 쓰는 말</h2>
+  <details><summary>🫥 화면이 하얗다</summary><div class="dbody"><div class="code-wrap"><button class="copy" data-copyfrom="e1">복사</button><div class="code prompt" id="e1">화면에 아무것도 안 나와. 처음부터 끝까지 파일 하나로 전체 코드를 다시 보여 줘.</div></div></div></details>
+  <details><summary>🟥 빨간 오류 글자가 나온다</summary><div class="dbody"><div class="code-wrap"><button class="copy" data-copyfrom="e2">복사</button><div class="code prompt" id="e2">이런 오류가 나와. 고쳐 줘.
+(여기에 오류 문장을 붙여 넣거나 화면 캡처 첨부)</div></div></div></details>
+  <details><summary>🧊 눌러도 안 움직인다</summary><div class="dbody"><div class="code-wrap"><button class="copy" data-copyfrom="e3">복사</button><div class="code prompt" id="e3">시작을 눌러도 물고기가 안 움직여. 방향키를 눌러도 그대로야. 고쳐 줘. 다른 부분은 그대로 둬.</div></div></div></details>
+  <details><summary>⛔ 사용량이 다 됐다 · 다른 AI로 옮길 때</summary><div class="dbody"><div class="code-wrap"><button class="copy" data-copyfrom="e4">복사</button><div class="code prompt" id="e4">아래는 내가 만들던 게임 코드야. 먼저 지금 상태 그대로 실행되게 보여 주고, 그다음 이어서 고쳐 줘.
+(여기에 코드 붙여 넣기)</div></div></div></details>
+</section>
+
+<!-- ================= 4 실습 3·4 ================= -->
+<section class="ch" id="c-4" data-i="4" data-name="실습 3·4 저장·배포">
+  <div class="chead"><div class="bigno">04</div><div><span class="lvchip" style="background:var(--c4)">LV.4 · 4차시</span><h1>실습 3·4 저장하고, 내 주소로</h1><p class="sub">파일은 '나눠 주는 것', 주소는 '걸어 두는 것' · 14분</p></div><button class="done-btn" data-done="4">다 했어요</button></div>
+
+  <h2 class="sec">실습 3 · HTML 파일로 저장 <span class="small">4분</span></h2>
+  <div class="tabs"><button class="on" data-t="win">Windows</button><button data-t="mac">Mac</button><button data-t="dl">AI에서 바로 받기</button></div>
+  <div data-pane="win"><div class="steps ck">
+    <label class="step"><input type="checkbox" hidden><span class="n">1</span><div><h3>AI 화면에서 코드 전체 복사</h3><p>[코드 복사] 버튼 · 끝부분이 &lt;/html&gt;로 끝나는지 확인</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">2</span><div><h3>메모장 열고 붙여 넣기</h3><p>시작 메뉴에서 '메모장'</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">3</span><div><h3>파일 › 다른 이름으로 저장</h3><p>파일 이름 <b>index.html</b> · 파일 형식 <b>모든 파일</b> · 인코딩 <b>UTF-8</b></p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">4</span><div><h3>저장한 파일 더블클릭</h3><p>크롬에서 게임이 열리면 성공!</p></div></label>
+  </div></div>
+  <div data-pane="mac" hidden><div class="steps ck">
+    <label class="step"><input type="checkbox" hidden><span class="n">1</span><div><h3>AI 화면에서 코드 전체 복사</h3><p>끝부분이 &lt;/html&gt;로 끝나는지 확인</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">2</span><div><h3>텍스트 편집기 → 포맷 › 일반 텍스트로 만들기</h3><p>그다음 붙여 넣기</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">3</span><div><h3>저장: 이름 index.html</h3><p>".txt를 붙일까요?" 물으면 <b>.html 사용</b></p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">4</span><div><h3>파일 더블클릭</h3><p>브라우저에서 게임이 열리면 성공!</p></div></label>
+  </div></div>
+  <div data-pane="dl" hidden><div class="note info"><b>AI 도구에서 파일로 받기</b>Claude 아티팩트나 Gemini Canvas는 화면 메뉴에서 파일로 내려받을 수 있어요(메뉴 위치는 도구마다 달라요). 받은 파일의 이름만 <b>index.html</b>로 바꾸면 돼요.</div></div>
+  <div class="note warn" style="margin-top:12px"><b>가장 많이 막히는 곳</b><b style="display:inline">index.html.txt</b>로 저장되는 경우 → 파일 형식을 '모든 파일'로 바꿔 다시 저장. 확장자가 안 보이면 탐색기 [보기] › [파일 확장명] 켜기.</div>
+
+  <h2 class="sec">실습 4 · GitHub Pages로 올리기 <span class="small">10분</span></h2>
+  <div class="twocol">
+    <div class="steps ck">
+      <label class="step"><input type="checkbox" hidden><span class="n">1</span><div><h3>새 저장소 만들기</h3><p>이름은 영어 소문자로 (예: <b>fish-game</b>) · <b>Public</b> → Create repository</p><div class="acts"><a class="go" href="https://github.com/new" target="_blank" rel="noopener">github.com/new 열기</a></div></div></label>
+      <label class="step"><input type="checkbox" hidden><span class="n">2</span><div><h3>uploading an existing file</h3><p>index.html 끌어다 놓기 → 아래 [Commit changes]</p></div></label>
+      <label class="step"><input type="checkbox" hidden><span class="n">3</span><div><h3>Settings › Pages</h3><p>Branch를 <b>main</b> · <b>/(root)</b>로 → [Save]</p></div></label>
+      <label class="step"><input type="checkbox" hidden><span class="n">4</span><div><h3>1~2분 기다린 뒤 주소 열기</h3><p>Pages 화면 위에 'Your site is live at …' 주소가 떠요</p></div></label>
+    </div>
+    <div>
+      <div class="form">
+        <label>내 GitHub 아이디 <input type="text" id="ghId" placeholder="예) mummummi"></label>
+        <label>저장소 이름 <input type="text" id="ghRepo" value="fish-game"></label>
+      </div>
+      <div class="addr" id="ghAddr">아이디.github.io/fish-game</div>
+      <div class="acts" style="margin-top:10px"><button class="go light" data-copyfrom="ghAddr">주소 복사</button><a class="go light" id="ghOpen" href="#" target="_blank" rel="noopener">열어 보기</a><a class="go light" href="https://mummummi.github.io/go/" target="_blank" rel="noopener">짧은 주소·QR</a></div>
+      <div class="note warn" style="margin-top:14px"><b>🔒 공개 저장소 = 코드가 다 보여요</b>학생 이름·사진 같은 정보는 절대 넣지 않기.</div>
+    </div>
+  </div>
+  <div class="q" style="margin-top:16px"><small>마무리</small><p>옆 선생님 휴대폰으로 내 주소 열어 보기 → 패들렛 '4차시' 칸에 주소 올리기</p></div>
+
+  <h2 class="sec">고칠 때 · 막힐 때</h2>
+  <details><summary>✏️ 게임을 고쳤어요</summary><div class="dbody">같은 저장소에 <b>index.html을 다시 업로드</b>(같은 이름으로 덮어쓰기) → 주소는 그대로, 1~2분 뒤 반영. QR을 다시 나눠 줄 필요가 없어요.</div></details>
+  <details><summary>🚫 404 페이지가 떠요</summary><div class="dbody">① 파일 이름이 정확히 index.html인지 ② Settings › Pages에서 [Save]를 눌렀는지 ③ 1~2분 기다렸는지 확인하세요.</div></details>
+  <details><summary>🕰️ 예전 화면이 보여요</summary><div class="dbody"><b>Ctrl+Shift+R</b>(Mac은 Cmd+Shift+R)로 강력 새로고침.</div></details>
+  <details><summary>🔣 한글이 깨져요</summary><div class="dbody">저장할 때 인코딩을 UTF-8로. 또는 AI에게 "한글이 깨져. &lt;meta charset="utf-8"&gt;을 넣어서 전체 코드를 다시 줘."</div></details>
+
+  <h2 class="sec">예비 코드 · 물고기 게임 완성본</h2>
+  <p class="small">AI가 잘 안 만들어 줬다면 이 코드로 저장·배포 연습을 이어 가세요.</p>
+  <div class="acts" style="margin:10px 0"><button class="go" data-preview="free">▶ 미리 해 보기</button><button class="go light" data-dl="free">⬇ index.html 받기</button><button class="go light" data-copygame="free">코드 복사</button></div>
+</section>
+
+<!-- ================= 5 좋은 수업 도구 ================= -->
+<section class="ch" id="c-5" data-i="5" data-name="좋은 수업 도구">
+  <div class="chead"><div class="bigno">05</div><div><span class="lvchip" style="background:var(--c5)">LV.5 · 5차시</span><h1>좋은 AI·디지털 수업 도구란?</h1><p class="sub">목표가 먼저, 게임 틀은 나중</p></div><button class="done-btn" data-done="5">다 했어요</button></div>
+
+  <div class="q"><small>생각 열기</small><p>방금 만든 물고기 게임, 내일 수업에 그대로 쓸 수 있을까요?</p></div>
+
+  <h2 class="sec">네 가지 질문으로 점검하기</h2>
+  <p class="small" style="margin-bottom:10px">내가 만든(또는 만들) 도구에 해당하면 눌러 보세요.</p>
+  <div class="grid2" id="fourQ">
+    <button class="qbtn" data-k="1"><b>1 배움과 이어지나요?</b><span>게임의 핵심 동작(맞히기·고르기·모으기)이 학습 내용 그 자체인가</span></button>
+    <button class="qbtn" data-k="2"><b>2 모두가 참여하나요?</b><span>잘하는 몇 명만이 아니라 모든 학생이 자기 속도로</span></button>
+    <button class="qbtn" data-k="3"><b>3 생각하게 하나요?</b><span>운이나 손 빠르기가 아니라 판단과 이유로 · 틀리면 설명이 있나</span></button>
+    <button class="qbtn" data-k="4"><b>4 안전하고 가벼운가요?</b><span>개인정보 입력 없이, 수업 시간 안에, 교사가 정답을 확인했나</span></button>
+  </div>
+  <div id="fourOut" style="margin-top:12px"></div>
+
+  <h2 class="sec">게임 틀 메뉴판</h2>
+  <table class="t">
+    <tr><th style="width:22%">게임 틀</th><th style="width:40%">이렇게 움직여요</th><th>잘 맞는 내용</th></tr>
+    <tr><td>🔐 방탈출</td><td>문제를 맞히면 다음 방 문이 열린다</td><td>단원 정리 · 여러 문제 차례로</td></tr>
+    <tr><td>🐟 먹고 크기</td><td>조건에 맞는 것만 먹으면 커진다</td><td>분류 · 짝수/홀수 · 맞춤법 · 낱말 뜻</td></tr>
+    <tr><td>👑 키우기</td><td>맞히면 자원을 모아 무언가를 키운다</td><td>반복 연습 · 계산 · 단어 외우기</td></tr>
+    <tr><td>🏰 디펜스·레이싱</td><td>맞히면 막거나 빨라진다</td><td>빠른 계산 · 구구단 · 영어 단어</td></tr>
+    <tr><td>📖 갈림길 이야기</td><td>선택에 따라 결말이 바뀐다</td><td>도덕 딜레마 · 역사 인물 · 안전 교육</td></tr>
+  </table>
+
+  <h2 class="sec">사례 · 주간 멈뭄미 게임 수업</h2>
+  <div class="grid3">
+    <div class="card"><h3>🐛 꿈틀 지렁이</h3><p>물고기 게임과 같은 '먹고 크기' 틀 + 짝수·배수·약수·분수 미션</p></div>
+    <div class="card"><h3>🔐 학년별 방탈출</h3><p>문제를 풀어야 다음 방 · 깨면 코인으로 캐릭터 뽑기</p></div>
+    <div class="card"><h3>👑 꼬마 왕국 키우기</h3><p>계산으로 금화를 모아 성을 짓는 키우기 게임</p></div>
+  </div>
+  <div class="acts" style="margin-top:12px"><a class="go orange" href="https://mummummi.github.io/weekly/" target="_blank" rel="noopener">🐾 주간 멈뭄미 '게임 수업' 열기</a></div>
+
+  <h2 class="sec">QUIZ 이 정보, AI에 넣어도 될까?</h2>
+  <div class="grid2">
+    <button class="ox" data-a="o"><span>"4학년 수학 분수 단원 문제 10개 만들어 줘"</span><em>⭕ 교과 내용은 개인정보가 아니에요</em></button>
+    <button class="ox" data-a="x"><span>우리 반 학생 이름 명단을 붙여 넣고 "이름으로 팀 나눠 줘"</span><em>❌ 실명 대신 번호나 가명으로</em></button>
+    <button class="ox" data-a="o"><span>"가상 학생 1~25번" 같은 예시 데이터</span><em>⭕ 테스트용 가상 데이터는 괜찮아요</em></button>
+    <button class="ox" data-a="x"><span>학생 얼굴이 보이는 사진을 올려 게임 캐릭터로</span><em>❌ 얼굴·목소리도 개인정보예요</em></button>
+  </div>
+</section>
+
+<!-- ================= 6 실습 5 ================= -->
+<section class="ch" id="c-6" data-i="6" data-name="실습 5 수업 게임">
+  <div class="chead"><div class="bigno">06</div><div><span class="lvchip" style="background:var(--c6)">LV.6 · 5차시</span><h1>실습 5 수업 게임 부탁하기</h1><p class="sub">칸만 채우면 프롬프트가 완성돼요 · 20분</p></div><button class="done-btn" data-done="6">다 했어요</button></div>
+
+  <div class="builder">
+    <div class="form">
+      <label>학년 · 교과 · 단원 <input type="text" id="gSubj" value="4학년 수학 「분수」"></label>
+      <label>학습 목표 (무엇을 연습?) <input type="text" id="gGoal" value="분모가 같은 분수의 크기 비교"></label>
+      <label>게임 틀
+        <select id="gFrame">
+          <option value="eat">🐟 먹고 크기 (물고기 게임 그대로)</option>
+          <option value="escape">🔐 방탈출</option>
+          <option value="grow">👑 키우기</option>
+          <option value="defense">🏰 디펜스</option>
+          <option value="race">🏎️ 레이싱</option>
+          <option value="story">📖 갈림길 이야기</option>
+        </select></label>
+      <label>미션 문구 (먹고 크기일 때) <input type="text" id="gMission" value="더 큰 분수를 먹어라!"></label>
+      <label>문제
+        <select id="gQ"><option value="ai">AI가 교과서 수준으로 10개 만들기</option><option value="mine">내가 직접 적기</option></select></label>
+      <label id="gMineWrap" hidden>내 문제 (한 줄에 하나) <textarea id="gMine" rows="4" placeholder="3/5와 2/5 중 더 큰 것은? → 3/5"></textarea></label>
+      <label>학년 (글 수준) <input type="text" id="gGrade" value="4학년"></label>
+      <label>기기 <select id="gDev"><option>태블릿 터치</option><option>교실 TV + 교사 PC</option><option>크롬북·노트북</option></select></label>
+      <label class="tog"><input type="checkbox" id="gLevel">쉬움·보통·어려움 고르기 넣기</label>
+      <label class="tog"><input type="checkbox" id="gRole" checked>역할 문장 넣기 (초등 수업용 게임 개발자)</label>
+    </div>
+    <div>
+      <div class="code-wrap"><button class="copy" data-copyfrom="gOut">복사</button><div class="code prompt" id="gOut"></div></div>
+      <div class="note info" style="margin-top:10px"><b>프롬프트 5요소</b>① 역할 ② 목적·사용자 ③ 내용·규칙 ④ 화면 ⑤ 제약 — 가장 중요한 건 ③. 문제와 규칙을 구체적으로 적을수록 원하는 게임에 가까워져요.</div>
+    </div>
+  </div>
+
+  <h2 class="sec">다 만든 뒤 꼭 · 확인 체크</h2>
+  <div class="steps ck">
+    <label class="step"><input type="checkbox" hidden><span class="n">1</span><div><h3>문제와 정답이 맞나요?</h3><p>AI도 틀려요. 한 문제씩 직접 풀어 보기</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">2</span><div><h3>틀렸을 때 이유가 나오나요?</h3><p>"생각하게 하나요?"를 만족시키는 핵심</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">3</span><div><h3>학생 이름을 묻지 않나요?</h3><p>이름 칸이 있으면 "이름 입력 칸을 없애 줘"</p></div></label>
+    <label class="step"><input type="checkbox" hidden><span class="n">4</span><div><h3>우리 반 학생이 끝까지 할 수 있나요?</h3><p>글자 크기, 말 수준, 시간</p></div></label>
+  </div>
+  <div class="code-wrap" style="margin-top:12px"><button class="copy" data-copyfrom="gFix">복사</button><div class="code prompt" id="gFix">3번 문제 정답이 틀렸어. 고쳐 줘. 다른 부분은 그대로 둬.</div></div>
+
+  <h2 class="sec">예비 코드 · 분수 물고기 게임</h2>
+  <p class="small">물고기 게임에 '문제 먹이'를 넣은 버전이에요. 코드 맨 위 QUESTIONS만 바꾸면 내 교과 게임이 돼요.</p>
+  <div class="acts" style="margin:10px 0"><button class="go" data-preview="quiz">▶ 미리 해 보기</button><button class="go light" data-dl="quiz">⬇ index.html 받기</button><button class="go light" data-copygame="quiz">코드 복사</button></div>
+  <div class="code-wrap"><button class="copy" data-copyfrom="cfgQuiz">복사</button><div class="code" id="cfgQuiz"></div></div>
+</section>
+
+<!-- ================= 7 실습 6·7 ================= -->
+<section class="ch" id="c-7" data-i="7" data-name="실습 6·7 설계·만들기">
+  <div class="chead"><div class="bigno">07</div><div><span class="lvchip" style="background:var(--c7)">LV.7 · 6차시</span><h1>실습 6·7 내 수업 한 장면 → 내 도우미</h1><p class="sub">설계 칸이 곧 프롬프트 · 설계 10분 + 만들기 25분</p></div><button class="done-btn" data-done="7">다 했어요</button></div>
+
+  <h2 class="sec">먼저, 세 갈래 길</h2>
+  <div class="grid3" id="ways">
+    <button class="way" data-w="keep"><b>① 그대로 쓰기</b><span>이미 있는 도구로 충분하면 만들지 않기</span></button>
+    <button class="way on" data-w="fix"><b>② 고쳐서 쓰기</b><span>5차시 게임을 내 단원 문제로</span></button>
+    <button class="way" data-w="new"><b>③ 새로 만들기</b><span>맞는 게 없을 때만 처음부터</span></button>
+  </div>
+
+  <div class="builder" style="margin-top:18px">
+    <div class="form">
+      <label>① 학년 · 교과 · 단원 <input type="text" id="dSubj" value="3학년 체육 · 건강 체력"></label>
+      <label>② 수업의 어느 장면?
+        <select id="dScene"><option>정리 5분</option><option>도입 동기 유발</option><option>활동 중 모둠 경쟁</option><option>수업 시작 전 복습</option></select></label>
+      <label>③ 지금 불편한 점 <input type="text" id="dPain" value="체력 운동 순서를 자꾸 잊는다"></label>
+      <label>⑤ 오늘 만들 핵심 기능 하나 <input type="text" id="dCore" value="운동 카드 순서 맞히기 게임"></label>
+      <label>화면 · 기기 <select id="dDev"><option>태블릿 터치</option><option>교실 TV + 교사 PC</option><option>크롬북·노트북</option></select></label>
+    </div>
+    <div>
+      <div id="wayKeep" hidden><div class="note ok"><b>그대로 쓰기 · 찾아보세요</b>주간 멈뭄미, 학교에서 쓰는 에듀테크 도구에서 이 장면에 맞는 도구를 찾고, 수업 흐름에 넣는 계획을 세워요.</div><div class="acts" style="margin-top:10px"><a class="go orange" href="https://mummummi.github.io/weekly/" target="_blank" rel="noopener">🐾 주간 멈뭄미 열기</a></div></div>
+      <div class="code-wrap" id="wayOutWrap"><button class="copy" data-copyfrom="dOut">복사</button><div class="code prompt" id="dOut"></div></div>
+      <div class="note warn" style="margin-top:10px"><b>오늘은 기능 하나만</b>25분 안에 끝내려면 범위를 좁혀요. 나머지는 집에서 "고쳐 줘"로 이어 가면 돼요.</div>
+    </div>
+  </div>
+
+  <h2 class="sec">시간 배분</h2>
+  <div class="timebar"><div style="flex:3;background:#46536B">부탁 3분</div><div style="flex:14;background:var(--navy2)">써 보고 · 고쳐 줘 14분</div><div style="flex:4;background:#C8342B">정답·내용 확인 4분</div><div style="flex:4;background:var(--orange)">저장·GitHub 4분</div></div>
+  <p class="small" style="margin-top:8px">다 만들었으면 <a href="#ch-4">LV.4</a>처럼 index.html로 저장 → 새 저장소에 올리기.</p>
+</section>
+
+<!-- ================= 8 실습 8 ================= -->
+<section class="ch" id="c-8" data-i="8" data-name="실습 8 패들렛 공유">
+  <div class="chead"><div class="bigno">08</div><div><span class="lvchip" style="background:var(--c8)">LV.8 · 6차시</span><h1>실습 8 패들렛에 올리고 나누기</h1><p class="sub">연수가 끝나면 모두의 수업 아이디어 모음집 · 5분 + 갤러리 워크 15분</p></div><button class="done-btn" data-done="8">다 했어요</button></div>
+
+  <div class="builder">
+    <div class="form">
+      <label>제목 (학년 · 교과 · 도구 이름) <input type="text" id="pTitle" value="4학년 수학 · 분수 물고기 게임"></label>
+      <label>수업 장면 <input type="text" id="pScene" value="분수 단원 정리 10분, 크기 비교 복습"></label>
+      <label>고른 길 <select id="pWay"><option>고쳐서</option><option>새로</option><option>그대로</option></select></label>
+      <label>주소 <input type="text" id="pUrl" placeholder="아이디.github.io/저장소이름"></label>
+      <label>한 줄 자랑 <input type="text" id="pBrag" value="틀리면 이유를 보여 줘요!"></label>
+    </div>
+    <div>
+      <div class="code-wrap"><button class="copy" data-copyfrom="pOut">복사</button><div class="code prompt" id="pOut"></div></div>
+      <div class="acts" style="margin-top:10px"><a class="go orange" href="https://padlet.com/cshes/ai-4-5-6-s026ah87t7dzqh5dt4ws" target="_blank" rel="noopener">📌 패들렛 '6차시 갤러리' 칸에 올리기</a></div>
+    </div>
+  </div>
+
+  <h2 class="sec">갤러리 워크 · 대표 발표</h2>
+  <div class="grid3">
+    <div class="card"><h3>👀 둘러보기 5분</h3><p>패들렛에서 다른 선생님 도구를 직접 써 보기</p></div>
+    <div class="card"><h3>💬 댓글 · 좋아요</h3><p><b>강점 중심</b>으로, <b>구체적인 장면</b>을 근거로<br>"우리 반 받아쓰기 시간에 바로 쓰고 싶어요!"</p></div>
+    <div class="card"><h3>🎤 대표 발표 3–4명</h3><p>① 어느 수업 장면? ② 어떻게 쓰나? (시연) ③ 다음에 더하고 싶은 것</p></div>
+  </div>
+</section>
+
+<!-- ================= 9 정리 ================= -->
+<section class="ch" id="c-9" data-i="9" data-name="연수가 끝나도">
+  <div class="chead"><div class="bigno">09</div><div><span class="lvchip" style="background:var(--c9)">LV.9 · 정리</span><h1>연수가 끝나도</h1><p class="sub">좋은 수업 도우미는 화면이 아니라 학생의 배움을 움직이는 도구</p></div><button class="done-btn" data-done="9">다 했어요</button></div>
+
+  <div class="grid3">
+    <div class="card"><h3>4차시 · 방법</h3><p>말하고 · 고치고 · 내 주소로 나누기</p></div>
+    <div class="card"><h3>5차시 · 의미</h3><p>목표가 먼저, 게임 틀은 나중</p></div>
+    <div class="card"><h3>6차시 · 적용</h3><p>그대로 · 고쳐서 · 새로</p></div>
+  </div>
+
+  <h2 class="sec">다음 단계 · 여럿이 내고, 내가 모아 보는 앱</h2>
+  <table class="t">
+    <tr><th style="width:22%">비교</th><th>오늘 · GitHub Pages</th><th>다음 단계 · + Apps Script + 구글 시트</th></tr>
+    <tr><td>기록이 남는 곳</td><td>입력한 그 기기의 브라우저 안</td><td>선생님의 구글 시트 한 곳</td></tr>
+    <tr><td>학생 25명이 입력하면</td><td>기록이 25개 기기에 흩어짐</td><td>25명 기록이 시트 한 장에 모임</td></tr>
+    <tr><td>잘 맞는 도구</td><td>수업 게임 · 타이머 · 점수판 · 뽑기</td><td>출구카드 · 상담 신청 · 연수 등록부 · 현황판</td></tr>
+  </table>
+  <div class="acts" style="margin-top:12px"><a class="go" href="https://mummummi.github.io/sheetapp_lap/" target="_blank" rel="noopener">📊 시트앱 실습실로 이어 가기</a><a class="go orange" href="https://mummummi.github.io/weekly/" target="_blank" rel="noopener">📮 주간 멈뭄미 엽서함 · 도구 제안하기</a></div>
+
+  <h2 class="sec">수업 도구 개인정보 원칙</h2>
+  <div class="grid2">
+    <div class="card"><h3>01 최소 수집</h3><p>게임에 이름 입력칸을 만들지 않는다. 번호·별명으로 충분</p></div>
+    <div class="card"><h3>02 가상 데이터</h3><p>AI에게도, 테스트할 때도 가짜 예시만</p></div>
+    <div class="card"><h3>03 공개 범위 확인</h3><p>GitHub 공개 저장소·공유 링크는 주소를 아는 누구나 볼 수 있다</p></div>
+    <div class="card"><h3>04 AI 설정 확인</h3><p>대화의 '학습 활용' 설정을 끄고, 필요 없는 대화는 지운다</p></div>
+  </div>
+  <p class="small" style="margin-top:8px">참고: 개인정보보호위원회 「생성형 AI 서비스 이용자를 위한 개인정보 보호 가이드」(2026.5.)</p>
+</section>
+
+<div class="pn"><a class="prev" id="prevA" href="#"><small>이전</small><b id="prevT"></b></a><a class="next" id="nextA" href="#"><small>다음</small><b id="nextT"></b></a></div>
+</main>
+</div>
+
+<footer>바이브 실습실 · 2026 AI·디지털 기반 교육혁신 교원 역량강화연수(기초과정 3차) 초등 바이브코딩 4–6차시 · 멈뭄미쌤</footer>
+
+<div class="pv" id="pv" hidden><div class="pv-box"><div class="pv-bar"><b id="pvTitle">미리 해 보기</b><button id="pvClose">닫기 ✕</button></div><iframe id="pvFrame" title="게임 미리 보기" sandbox="allow-scripts"></iframe></div></div>
+<div class="endbar"><button id="pPrev">◀</button><span id="pCount">0 / 9</span><button id="pNext">▶</button><button id="pEnd">끝내기</button></div>
+<div class="toast" id="toast"></div>
+
+<textarea id="gameTpl" hidden><!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>물고기 키우기</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; background: #0b4f7a; }
+  canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+  #hud { position: fixed; top: 12px; left: 12px; right: 12px; display: flex; justify-content: space-between; gap: 10px; color: #fff; font-size: 22px; font-weight: 800; text-shadow: 0 2px 4px rgba(0,0,0,.35); pointer-events: none; }
+  #mission { position: fixed; top: 52px; left: 50%; transform: translateX(-50%); background: #fff; color: #0b4f7a; font-size: 24px; font-weight: 900; padding: 8px 20px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,.2); display: none; }
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.72); color: #fff; font-size: 20px; padding: 10px 18px; border-radius: 14px; display: none; max-width: 90vw; text-align: center; }
+  #over { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: rgba(8,40,66,.78); color: #fff; text-align: center; }
+  #over h1 { margin: 0; font-size: 48px; }
+  #over p { margin: 0; font-size: 22px; line-height: 1.6; }
+  #over button { font-size: 26px; font-weight: 900; padding: 14px 34px; border: 0; border-radius: 18px; background: #ff9f43; color: #fff; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"><span id="score">점수 0</span><span id="info"></span></div>
+<div id="mission"></div>
+<div id="toast"></div>
+<div id="over"><h1>🐟 물고기 키우기</h1><p id="msg">방향키나 화면 터치로 물고기를 움직여요.<br>먹이를 먹으면 커지고, 뜰채는 피하세요!</p><button id="start">시작하기</button></div>
+<script>
+/*CONFIG*/
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let W, H;
+function resize() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+addEventListener('resize', resize); resize();
+const $ = (id) => document.getElementById(id);
+let fish, foods, net, score, stars, qi, running, keys = {}, target = null, last = 0, toastT = 0;
+addEventListener('keydown', (e) => { keys[e.key] = true; });
+addEventListener('keyup', (e) => { keys[e.key] = false; });
+cv.addEventListener('pointerdown', (e) => { target = { x: e.clientX, y: e.clientY }; });
+cv.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') target = { x: e.clientX, y: e.clientY }; });
+function toast(t, ms) { $('toast').textContent = t; $('toast').style.display = 'block'; toastT = performance.now() + (ms || 1800); }
+function rnd(a, b) { return a + Math.random() * (b - a); }
+function placeFoods() {
+  foods = [];
+  if (MODE === 'quiz') {
+    const q = QUESTIONS[qi];
+    $('mission').textContent = MISSION + '  (' + (qi + 1) + '/' + QUESTIONS.length + ')';
+    q.items.forEach((label) => foods.push({ x: rnd(80, W - 80), y: rnd(130, H - 60), label, ok: label === q.answer }));
+  } else {
+    for (let i = 0; i < 6; i++) foods.push({ x: rnd(40, W - 40), y: rnd(110, H - 40), label: '', ok: true });
+  }
+}
+function start() {
+  fish = { x: W / 2, y: H / 2, r: 22 };
+  net = { x: 60, y: H - 80, vx: 2.2, vy: -1.6 };
+  score = 0; stars = 0; qi = 0; running = true;
+  $('over').style.display = 'none';
+  $('mission').style.display = MODE === 'quiz' ? 'block' : 'none';
+  placeFoods(); last = performance.now(); requestAnimationFrame(loop);
+}
+function end(title, text) {
+  running = false;
+  $('over').querySelector('h1').textContent = title;
+  $('msg').innerHTML = text;
+  $('start').textContent = '다시 하기';
+  $('over').style.display = 'flex';
+}
+function loop(t) {
+  if (!running) return;
+  const dt = Math.min(32, t - last) / 16; last = t;
+  const sp = 4.2 * dt;
+  if (keys.ArrowLeft) fish.x -= sp; if (keys.ArrowRight) fish.x += sp;
+  if (keys.ArrowUp) fish.y -= sp; if (keys.ArrowDown) fish.y += sp;
+  if (target) { const dx = target.x - fish.x, dy = target.y - fish.y, d = Math.hypot(dx, dy); if (d > 4) { fish.x += dx / d * Math.min(sp, d); fish.y += dy / d * Math.min(sp, d); fish.dir = dx < 0 ? -1 : 1; } }
+  if (keys.ArrowLeft) fish.dir = -1; if (keys.ArrowRight) fish.dir = 1;
+  fish.x = Math.max(fish.r, Math.min(W - fish.r, fish.x)); fish.y = Math.max(90, Math.min(H - fish.r, fish.y));
+  net.x += net.vx * dt * (1 + score / 40); net.y += net.vy * dt * (1 + score / 40);
+  if (net.x < 40 || net.x > W - 40) net.vx *= -1; if (net.y < 110 || net.y > H - 40) net.vy *= -1;
+  for (let i = foods.length - 1; i >= 0; i--) {
+    const f = foods[i];
+    if (Math.hypot(f.x - fish.x, f.y - fish.y) < fish.r + 18) {
+      if (MODE === 'quiz') {
+        const q = QUESTIONS[qi];
+        if (f.ok) { fish.r += 5; score += 10; stars++; toast('⭐ 정답! ' + q.why); }
+        else { fish.r = Math.max(16, fish.r - 4); toast('🙈 정답은 ' + q.answer + ' · ' + q.why, 2600); }
+        qi++;
+        if (qi >= QUESTIONS.length) { end('🎉 끝!', '별 ' + stars + '개 / ' + QUESTIONS.length + '문제<br>최종 크기 ' + Math.round(fish.r)); return; }
+        placeFoods(); break;
+      } else {
+        foods.splice(i, 1); fish.r += 1.6; score += 1;
+        foods.push({ x: rnd(40, W - 40), y: rnd(110, H - 40), label: '', ok: true });
+      }
+    }
+  }
+  if (Math.hypot(net.x - fish.x, net.y - fish.y) < fish.r + 30) {
+    if (MODE === 'quiz') { fish.r = Math.max(16, fish.r - 4); net.x = fish.x < W / 2 ? W - 60 : 60; net.y = H - 60; toast('🥅 뜰채 조심! 크기가 줄었어요'); }
+    else { end('🥅 잡혔어요!', '점수 ' + score + '<br>최종 크기 ' + Math.round(fish.r)); return; }
+  }
+  $('score').textContent = MODE === 'quiz' ? '별 ' + stars : '점수 ' + score;
+  $('info').textContent = '크기 ' + Math.round(fish.r);
+  if (toastT &amp;&amp; t > toastT) { $('toast').style.display = 'none'; toastT = 0; }
+  draw(t); requestAnimationFrame(loop);
+}
+function draw(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#36b5e5'); g.addColorStop(1, '#0b4f7a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = 'rgba(255,255,255,.25)';
+  for (let i = 0; i < 14; i++) { const x = (i * 137 + t / 30) % W, y = H - ((i * 91 + t / 12) % H); ctx.beginPath(); ctx.arc(x, y, 3 + (i % 3), 0, 7); ctx.fill(); }
+  foods.forEach((f) => {
+    if (f.label) {
+      ctx.fillStyle = '#fff3b0'; ctx.beginPath(); ctx.arc(f.x, f.y, 34, 0, 7); ctx.fill();
+      ctx.strokeStyle = '#f5a623'; ctx.lineWidth = 4; ctx.stroke();
+      ctx.fillStyle = '#5a3d00'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(f.label, f.x, f.y);
+    } else { ctx.fillStyle = '#ffd34d'; ctx.beginPath(); ctx.arc(f.x, f.y, 8, 0, 7); ctx.fill(); }
+  });
+  ctx.save(); ctx.translate(net.x, net.y);
+  ctx.strokeStyle = '#7a4b1e'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(48, -48); ctx.stroke();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(0, 0, 30, 0, 7); ctx.stroke();
+  ctx.globalAlpha = .35; for (let i = -24; i <= 24; i += 8) { ctx.beginPath(); ctx.moveTo(i, -26); ctx.lineTo(i, 26); ctx.moveTo(-26, i); ctx.lineTo(26, i); ctx.stroke(); }
+  ctx.restore();
+  const d = fish.dir || 1, r = fish.r;
+  ctx.save(); ctx.translate(fish.x, fish.y); ctx.scale(d, 1);
+  ctx.fillStyle = '#ff8a3d'; ctx.beginPath(); ctx.ellipse(0, 0, r * 1.25, r, 0, 0, 7); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(-r * 1.1, 0); ctx.lineTo(-r * 1.9, -r * .7); ctx.lineTo(-r * 1.9, r * .7); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(r * .55, -r * .25, r * .28, 0, 7); ctx.fill();
+  ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(r * .62, -r * .25, r * .14, 0, 7); ctx.fill();
+  ctx.restore();
+}
+$('start').onclick = start;
+fish = { x: W / 2, y: H / 2, r: 22 }; net = { x: 60, y: H - 80 }; foods = [];
+draw(0);
+</script>
+</body>
+</html>
+</textarea>
+<textarea id="cfgFreeSrc" hidden>const MODE = 'free';   // 'free' = 그냥 먹기, 'quiz' = 문제 먹이
+const MISSION = '';
+const QUESTIONS = [];</textarea>
+<textarea id="cfgQuizSrc" hidden>const MODE = 'quiz';   // 'free' = 그냥 먹기, 'quiz' = 문제 먹이
+const MISSION = '더 큰 분수를 먹어라!';
+// 문제를 바꾸려면 아래 items(먹이에 쓸 글자), answer(정답), why(이유)만 고치세요
+const QUESTIONS = [
+  { items: ['3/5', '2/5'], answer: '3/5', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['4/7', '6/7'], answer: '6/7', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['5/8', '3/8', '7/8'], answer: '7/8', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['2/9', '5/9'], answer: '5/9', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['7/10', '9/10', '4/10'], answer: '9/10', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['3/4', '1/4'], answer: '3/4', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['5/6', '2/6', '4/6'], answer: '5/6', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['8/11', '6/11'], answer: '8/11', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['10/12', '7/12', '11/12'], answer: '11/12', why: '분모가 같으면 분자가 클수록 큰 분수예요' },
+  { items: ['4/13', '9/13'], answer: '9/13', why: '분모가 같으면 분자가 클수록 큰 분수예요' }
+];</textarea>
+
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function setText(id,t){var el=$(id);if(el)el.textContent=t;}
+function v(id){var e=$(id);return e.type==='checkbox'?e.checked:e.value.trim();}
+function josa(w,a,b){var c=(w||'').charCodeAt((w||'').length-1);if(c>=0xAC00&&c<=0xD7A3)return w+(((c-0xAC00)%28)?a:b);return w+a+'/'+b;}
+
+/* ---------- 게임 코드 ---------- */
+function gameCode(kind){return $('gameTpl').value.replace('/*CONFIG*/',$(kind==='quiz'?'cfgQuizSrc':'cfgFreeSrc').value);}
+setText('cfgQuiz',$('cfgQuizSrc').value);
+
+/* ---------- 고쳐 줘 ---------- */
+function fixSentence(){
+  var s=[];if(v('fSaw'))s.push(v('fSaw')+'.');
+  s.push(josa(v('fWhat')||'(무엇)','을','를')+' '+(v('fHow')||'(어떻게)')+' 바꿔 줘.');
+  if(v('fKeep'))s.push('다른 부분은 그대로 두고 이것만 바꿔 줘.');
+  setText('fOut',s.join(' '));
+}
+['fWhat','fHow','fSaw','fKeep'].forEach(function(id){$(id).addEventListener('input',fixSentence);$(id).addEventListener('change',fixSentence);});
+
+/* ---------- 수업 게임 ---------- */
+var FRAMES={
+ eat:function(){return "물고기가 먹이를 먹고 크는 게임. 화면 위 미션 \u201C"+(v('gMission')||'맞는 것을 먹어라!')+"\u201D. 먹이마다 보기가 적혀 있고, 맞는 것을 먹으면 커지고 별 1개, 틀린 것을 먹으면 작아진다";},
+ escape:function(){return "방탈출 게임. 문제를 맞히면 다음 방 문이 열리고, 마지막 방을 나가면 탈출 성공";},
+ grow:function(){return "키우기 게임. 문제를 맞힐 때마다 금화를 얻어 작은 마을을 한 칸씩 키운다";},
+ defense:function(){return "디펜스 게임. 몬스터가 다가오면 문제가 나오고, 맞히면 몬스터를 막는다";},
+ race:function(){return "레이싱 게임. 문제를 맞힐수록 자동차가 빨라져 결승선까지 달린다";},
+ story:function(){return "갈림길 이야기. 장면마다 선택지가 나오고, 선택에 따라 결말이 달라진다(결말 3개)";}
+};
+function game(){
+  $('gMineWrap').hidden=v('gQ')!=='mine';
+  var L=[];
+  if(v('gRole'))L.push("너는 초등 수업용 게임을 만드는 개발자야.");
+  L.push((v('gSubj')||'[학년·교과·단원]')+"에서 "+josa(v('gGoal')||'[학습 목표]','을','를')+" 연습하는 수업 게임을 HTML 파일 하나로 만들어 줘.");
+  L.push("· 게임 틀: "+FRAMES[v('gFrame')]());
+  if(v('gQ')==='mine'&&v('gMine'))L.push("· 문제: 아래 문제를 그대로 써 줘\n"+v('gMine'));
+  else L.push("· 문제: 교과서 수준으로 10개, 점점 어려워지게");
+  L.push("· 규칙: 틀리면 정답과 이유를 한 줄로 보여 준다");
+  if(v('gLevel'))L.push("· 처음 화면에서 쉬움·보통·어려움을 고르게");
+  L.push("· 화면: "+v('gDev')+", 큰 글씨, "+josa(v('gGrade')||'초등학생','이','가')+" 읽기 쉬운 말. 학생 이름은 입력받지 않는다");
+  L.push("바로 실행해 볼 수 있게 미리보기로 보여 줘.");
+  setText('gOut',L.join("\n"));
+}
+['gSubj','gGoal','gFrame','gMission','gQ','gMine','gGrade','gDev','gLevel','gRole'].forEach(function(id){$(id).addEventListener('input',game);$(id).addEventListener('change',game);});
+
+/* ---------- 내 수업 ---------- */
+var way='fix';
+function design(){
+  $('wayKeep').hidden=way!=='keep';$('wayOutWrap').hidden=way==='keep';
+  var L;
+  if(way==='fix'){
+    L=["이 게임을 "+(v('dSubj')||'[내 학년·교과·단원]')+" 문제로 바꿔 줘.",
+       "· 쓰는 장면: "+v('dScene')+" · 해결하고 싶은 점: "+(v('dPain')||'-'),
+       "· 문제는 10개, 틀리면 정답과 이유도 보여 주고, 학생 이름은 입력받지 않는다.",
+       "다른 부분은 그대로 둬."];
+  } else {
+    L=["아래 수업 장면에 쓸 도구를 HTML 파일 하나로 만들어 줘.",
+       "· 학년·교과·단원: "+(v('dSubj')||''),
+       "· 쓰는 장면: "+v('dScene'),
+       "· 지금 불편한 점: "+(v('dPain')||''),
+       "· 오늘 만들 핵심 기능 하나: "+(v('dCore')||''),
+       "· 화면: "+v('dDev')+", 큰 글씨. 학생 이름은 입력받지 않는다",
+       "바로 실행해 볼 수 있게 미리보기로 보여 줘."];
+  }
+  setText('dOut',L.join("\n"));
+}
+[].forEach.call(document.querySelectorAll('.way'),function(b){b.addEventListener('click',function(){way=b.getAttribute('data-w');[].forEach.call(document.querySelectorAll('.way'),function(x){x.classList.toggle('on',x===b)});design();});});
+['dSubj','dScene','dPain','dCore','dDev'].forEach(function(id){$(id).addEventListener('input',design);$(id).addEventListener('change',design);});
+
+/* ---------- 패들렛 ---------- */
+function post(){
+  setText('pOut',["제목: "+v('pTitle'),"수업 장면: "+v('pScene'),"고른 길: "+v('pWay'),"주소: "+(v('pUrl')||'(내 주소)'),"한 줄 자랑: "+v('pBrag')].join("\n"));
+}
+['pTitle','pScene','pWay','pUrl','pBrag'].forEach(function(id){$(id).addEventListener('input',post);$(id).addEventListener('change',post);});
+
+/* ---------- GitHub 주소 ---------- */
+function gh(){
+  var id=v('ghId').replace(/[^A-Za-z0-9-]/g,'')||'아이디', repo=v('ghRepo').replace(/[^A-Za-z0-9._-]/g,'')||'fish-game';
+  var a=id+'.github.io/'+repo; setText('ghAddr',a); $('ghOpen').href=id==='아이디'?'https://github.com/new':'https://'+a+'/';
+}
+['ghId','ghRepo'].forEach(function(id){$(id).addEventListener('input',gh);});
+
+fixSentence();game();design();post();gh();
+
+/* ---------- 네 가지 질문 · 퀴즈 ---------- */
+var four={};
+[].forEach.call(document.querySelectorAll('.qbtn'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-k');four[k]=!four[k];b.classList.toggle('on',four[k]);
+  var n=['1','2','3'].filter(function(x){return four[x]}).length;var box=$('fourOut');
+  if(!four['4'])box.innerHTML='<div class="note warn"><b>4번은 기본</b>개인정보·시간·정답 확인부터 챙겨요.</div>';
+  else if(n>=2)box.innerHTML='<div class="note ok"><b>👏 좋은 수업 도구!</b>4번 기본 + 1~3번 중 '+n+'개를 만족해요.</div>';
+  else box.innerHTML='<div class="note info"><b>조금만 더</b>1~3번 중 하나를 더 만족하도록 "고쳐 줘" 해 보세요. (예: 틀리면 이유 보여 주기)</div>';
+});});
+[].forEach.call(document.querySelectorAll('.ox'),function(b){b.addEventListener('click',function(){b.classList.toggle('show');b.classList.toggle(b.getAttribute('data-a'),b.classList.contains('show'));});});
+
+/* ---------- 미리 보기 · 받기 · 복사 ---------- */
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-preview]');if(!b)return;
+  var k=b.getAttribute('data-preview');setText('pvTitle',k==='quiz'?'분수 물고기 게임':'물고기 키우기');
+  $('pvFrame').srcdoc=gameCode(k);$('pv').hidden=false;
+});
+$('pvClose').onclick=function(){$('pv').hidden=true;$('pvFrame').srcdoc='';};
+$('pv').addEventListener('click',function(e){if(e.target.id==='pv')$('pvClose').click();});
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-dl]');if(!b)return;
+  var code=gameCode(b.getAttribute('data-dl'));
+  try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);showToast('index.html 받는 중… 안 받아지면 [코드 복사] → 메모장에 붙여 넣기');}
+  catch(err){copy(code,null);showToast('받기가 막혀 있어 코드를 복사했어요. 메모장에 붙여 넣으세요');}
+});
+document.addEventListener('click',function(e){var b=e.target.closest('[data-copygame]');if(!b)return;copy(gameCode(b.getAttribute('data-copygame')),null);});
+
+var toast=$('toast');
+function showToast(m){toast.textContent=m;toast.classList.add('on');clearTimeout(showToast._t);showToast._t=setTimeout(function(){toast.classList.remove('on')},1800);}
+function copy(text,btn){
+  function ok(){showToast('복사했어요');if(btn&&btn.classList.contains('copy')){btn.textContent='복사됨 ✔';btn.classList.add('ok');setTimeout(function(){btn.textContent='복사';btn.classList.remove('ok')},1500);}}
+  try{navigator.clipboard.writeText(text).then(ok,function(){fallback(text)?ok():showToast('직접 선택해서 복사해 주세요');});}
+  catch(e){fallback(text)?ok():showToast('직접 선택해서 복사해 주세요');}
+}
+function fallback(text){try{var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var r=document.execCommand('copy');document.body.removeChild(ta);return r;}catch(e){return false;}}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-copyfrom]');if(!b)return;e.preventDefault();
+  copy($(b.getAttribute('data-copyfrom')).textContent,b);
+});
+
+/* ---------- 탭 ---------- */
+[].forEach.call(document.querySelectorAll('.tabs'),function(tb){
+  var btns=tb.querySelectorAll('button');
+  [].forEach.call(btns,function(b){b.addEventListener('click',function(){
+    [].forEach.call(btns,function(x){x.classList.remove('on');var p=document.querySelector('[data-pane="'+x.getAttribute('data-t')+'"]');if(p)p.hidden=true;});
+    b.classList.add('on');document.querySelector('[data-pane="'+b.getAttribute('data-t')+'"]').hidden=false;
+  });});
+});
+
+/* ---------- 체크 카드 ---------- */
+[].forEach.call(document.querySelectorAll('#prepSteps label.step, .ck label.step'),function(l){
+  var cb=l.querySelector('input'),n=l.querySelector('.n');n.setAttribute('data-n',n.textContent);l.style.cursor='pointer';
+  cb.addEventListener('change',function(){l.style.background=cb.checked?'#E3F3EC':'';n.style.background=cb.checked?'#145C38':'';n.textContent=cb.checked?'✔':n.getAttribute('data-n');});
+});
+
+/* ---------- 진행 기록 ---------- */
+var KEY='vibe-lab-456-done';var done={};
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){done={};}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done));}catch(e){}}
+function renderDone(){
+  var n=0;for(var i=1;i<=9;i++){if(done[i])n++;}
+  setText('lvtxt',n+' / 9');$('lvfill').style.width=(n/9*100)+'%';
+  [].forEach.call(document.querySelectorAll('.done-btn'),function(b){var k=b.getAttribute('data-done');b.classList.toggle('on',!!done[k]);b.textContent=done[k]?'다 했어요 ✔':'다 했어요';});
+  [].forEach.call(document.querySelectorAll('.nav-a'),function(a){a.classList.toggle('done',!!done[a.getAttribute('data-i')]);});
+}
+[].forEach.call(document.querySelectorAll('.done-btn'),function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-done');done[k]=!done[k];save();renderDone();if(done[k])showToast('레벨 업! ⭐');});});
+renderDone();
+
+/* ---------- 장 이동 ---------- */
+var chs=[].slice.call(document.querySelectorAll('.ch'));var cur=0;
+function show(i){
+  i=Math.max(0,Math.min(chs.length-1,i));cur=i;
+  chs.forEach(function(c,k){c.classList.toggle('on',k===i)});
+  [].forEach.call(document.querySelectorAll('.nav-a'),function(a){a.classList.toggle('cur',+a.getAttribute('data-i')===i)});
+  var pa=$('prevA'),na=$('nextA');
+  if(i>0){pa.classList.remove('hide');pa.href='#ch-'+(i-1);setText('prevT','← '+chs[i-1].getAttribute('data-name'));}else pa.classList.add('hide');
+  if(i<chs.length-1){na.classList.remove('hide');na.href='#ch-'+(i+1);setText('nextT',chs[i+1].getAttribute('data-name')+' →');}else na.classList.add('hide');
+  setText('pCount',i+' / 9');$('side').classList.remove('open');window.scrollTo(0,0);
+}
+function fromHash(){var m=/^#ch-(\d)$/.exec(location.hash);return m?+m[1]:0;}
+window.addEventListener('hashchange',function(){show(fromHash())});
+function goto(i){i=Math.max(0,Math.min(9,i));if(location.hash!=='#ch-'+i)location.hash='ch-'+i;else show(i);}
+$('menuBtn').onclick=function(){$('side').classList.toggle('open')};
+
+/* ---------- 발표 모드 ---------- */
+function present(on){document.body.classList.toggle('present',on);setText('presentBtn',on?'🖥 발표 끝내기':'🖥 발표 모드');}
+$('presentBtn').onclick=function(){present(!document.body.classList.contains('present'))};
+$('pEnd').onclick=function(){present(false)};
+$('pPrev').onclick=function(){goto(cur-1)};
+$('pNext').onclick=function(){goto(cur+1)};
+document.addEventListener('keydown',function(e){
+  var tag=(e.target.tagName||'').toLowerCase();if(tag==='input'||tag==='textarea'||tag==='select')return;
+  if(!document.body.classList.contains('present'))return;
+  if(e.key==='ArrowRight'){goto(cur+1);}else if(e.key==='ArrowLeft'){goto(cur-1);}else if(e.key==='Escape'){present(false);}
+});
+show(fromHash());
+})();
+</script>
+</body>
+</html>
