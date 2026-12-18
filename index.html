@@ -566,11 +566,11 @@ label.step{user-select:none}
 
   <div class="builder" style="margin-top:18px">
     <div class="form">
-      <label>① 학년 · 교과 · 단원 <input type="text" id="dSubj" value="3학년 체육 · 건강 체력"></label>
+      <label>① 학년 · 교과 · 단원 <input type="text" id="dSubj" value="2학년 수학 · 곱셈구구"></label>
       <label>② 수업의 어느 장면?
         <select id="dScene"><option>정리 5분</option><option>도입 동기 유발</option><option>활동 중 모둠 경쟁</option><option>수업 시작 전 복습</option></select></label>
-      <label>③ 지금 불편한 점 <input type="text" id="dPain" value="체력 운동 순서를 자꾸 잊는다"></label>
-      <label>⑤ 오늘 만들 핵심 기능 하나 <input type="text" id="dCore" value="운동 카드 순서 맞히기 게임"></label>
+      <label>③ 지금 불편한 점 <input type="text" id="dPain" value="외워도 금방 잊고, 아이마다 틀리는 단이 다르다"></label>
+      <label>⑤ 오늘 만들 핵심 기능 하나 <input type="text" id="dCore" value="틀린 단이 다시 나오는 구구단 먹이 게임"></label>
       <label>화면 · 기기 <select id="dDev"><option>태블릿 터치</option><option>교실 TV + 교사 PC</option><option>크롬북·노트북</option></select></label>
     </div>
     <div>
@@ -1032,8 +1032,9 @@ function design(){
   if(way==='fix'){
     L=["이 게임을 "+(v('dSubj')||'[내 학년·교과·단원]')+" 문제로 바꿔 줘.",
        "· 쓰는 장면: "+v('dScene')+" · 해결하고 싶은 점: "+(v('dPain')||'-'),
-       "· 문제는 10개, 틀리면 정답과 이유도 보여 주고, 학생 이름은 입력받지 않는다.",
-       "다른 부분은 그대로 둬."];
+       "· 꼭 넣을 기능 하나: "+(v('dCore')||'-'),
+       "· 미션 문제는 10개, 틀리면 정답과 이유도 보여 주고, 학생 이름은 입력받지 않는다.",
+       "물고기를 움직여 먹는 방식과 다른 부분은 그대로 둬."];
   } else {
     L=["아래 수업 장면에 쓸 도구를 HTML 파일 하나로 만들어 줘.",
        "· 학년·교과·단원: "+(v('dSubj')||''),
