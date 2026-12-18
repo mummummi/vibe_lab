@@ -244,8 +244,8 @@ label.step{user-select:none}
   <a class="nav-a" href="#ch-5" data-i="5"><span class="no" style="background:var(--c5)">5</span>좋은 수업 도구<span class="ok">✔</span></a>
   <a class="nav-a" href="#ch-6" data-i="6"><span class="no" style="background:var(--c6)">6</span>실습 5 수업 게임<span class="ok">✔</span></a>
   <div class="grp">6차시 · 내 수업, 내 도우미</div>
-  <a class="nav-a" href="#ch-7" data-i="7"><span class="no" style="background:var(--c7)">7</span>실습 6·7 설계·만들기<span class="ok">✔</span></a>
-  <a class="nav-a" href="#ch-8" data-i="8"><span class="no" style="background:var(--c8)">8</span>실습 8 패들렛 공유<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-7" data-i="7"><span class="no" style="background:var(--c7)">7</span>실습 6·7 주제·도구<span class="ok">✔</span></a>
+  <a class="nav-a" href="#ch-8" data-i="8"><span class="no" style="background:var(--c8)">8</span>실습 8 올리고 발표<span class="ok">✔</span></a>
   <div class="grp">정리</div>
   <a class="nav-a" href="#ch-9" data-i="9"><span class="no" style="background:var(--c9)">9</span>연수가 끝나도<span class="ok">✔</span></a>
 </nav>
@@ -554,48 +554,55 @@ label.step{user-select:none}
 </section>
 
 <!-- ================= 7 실습 6·7 ================= -->
-<section class="ch" id="c-7" data-i="7" data-name="실습 6·7 설계·만들기">
-  <div class="chead"><div class="bigno">07</div><div><span class="lvchip" style="background:var(--c7)">LV.7 · 6차시</span><h1>실습 6·7 내 수업 한 장면 → 내 도우미</h1><p class="sub">설계 칸이 곧 프롬프트 · 설계 10분 + 만들기 25분</p></div><button class="done-btn" data-done="7">다 했어요</button></div>
+<section class="ch" id="c-7" data-i="7" data-name="실습 6·7 수업 주제·도구 만들기">
+  <div class="chead"><div class="bigno">07</div><div><span class="lvchip" style="background:var(--c7)">LV.7 · 6차시</span><h1>실습 6·7 내 수업 주제 정하기 → 필요한 도구 만들기</h1><p class="sub">다음에 가르칠 진짜 수업 한 차시 · 정하기 10분 + 만들기 25분</p></div><button class="done-btn" data-done="7">다 했어요</button></div>
 
-  <h2 class="sec">먼저, 세 갈래 길</h2>
-  <div class="grid3" id="ways">
-    <button class="way" data-w="keep"><b>① 그대로 쓰기</b><span>이미 있는 도구로 충분하면 만들지 않기</span></button>
-    <button class="way on" data-w="fix"><b>② 고쳐서 쓰기</b><span>5차시 게임을 내 단원 문제로</span></button>
-    <button class="way" data-w="new"><b>③ 새로 만들기</b><span>맞는 게 없을 때만 처음부터</span></button>
-  </div>
-
-  <div class="builder" style="margin-top:18px">
+  <h2 class="sec">실습 6 · AI·디지털 활용 수업 주제 정하기</h2>
+  <p class="small">교과서·지도서를 펼쳐 두고, 다음 주에 실제로 가르칠 차시 하나를 골라 칸을 채워요. <b>목표 → 장면 → 도구</b> 순서예요.</p>
+  <div class="builder" style="margin-top:12px">
     <div class="form">
-      <label>① 학년 · 교과 · 단원 <input type="text" id="dSubj" value="2학년 수학 · 곱셈구구"></label>
-      <label>② 수업의 어느 장면?
-        <select id="dScene"><option>정리 5분</option><option>도입 동기 유발</option><option>활동 중 모둠 경쟁</option><option>수업 시작 전 복습</option></select></label>
-      <label>③ 지금 불편한 점 <input type="text" id="dPain" value="외워도 금방 잊고, 아이마다 틀리는 단이 다르다"></label>
-      <label>⑤ 오늘 만들 핵심 기능 하나 <input type="text" id="dCore" value="틀린 단이 다시 나오는 구구단 먹이 게임"></label>
+      <label>① 다음에 가르칠 수업 (학년·교과·차시) <input type="text" id="dSubj" value="2학년 수학 · 곱셈구구 · 「7단」 차시"></label>
+      <label>② 이 차시 학습 목표 <input type="text" id="dGoal" value="7단 곱셈구구를 이해하고 외울 수 있다"></label>
+      <label>③ 수업 흐름 (★ = AI·디지털을 넣을 곳) <input type="text" id="dFlow" value="도입 묶어 세기 → 활동1 7단 만들기 → ★활동2 개별 연습 10분 → 정리"></label>
+      <label>④ 왜 필요할까? (지금 아쉬운 점) <input type="text" id="dPain" value="빨리 끝낸 아이는 기다리고, 느린 아이는 쫓긴다"></label>
+      <label>⑤ 필요한 도구 · 하는 일 하나 <input type="text" id="dCore" value="맞히면 한 단계씩 올라가는 '내 속도 7단 연습판'"></label>
       <label>화면 · 기기 <select id="dDev"><option>태블릿 터치</option><option>교실 TV + 교사 PC</option><option>크롬북·노트북</option></select></label>
     </div>
     <div>
-      <div id="wayKeep" hidden><div class="note ok"><b>그대로 쓰기 · 찾아보세요</b>주간 멈뭄미, 학교에서 쓰는 에듀테크 도구에서 이 장면에 맞는 도구를 찾고, 수업 흐름에 넣는 계획을 세워요.</div><div class="acts" style="margin-top:10px"><a class="go orange" href="https://mummummi.github.io/weekly/" target="_blank" rel="noopener">🐾 주간 멈뭄미 열기</a></div></div>
-      <div class="code-wrap" id="wayOutWrap"><button class="copy" data-copyfrom="dOut">복사</button><div class="code prompt" id="dOut"></div></div>
-      <div class="note warn" style="margin-top:10px"><b>오늘은 기능 하나만</b>25분 안에 끝내려면 범위를 좁혀요. 나머지는 집에서 "고쳐 줘"로 이어 가면 돼요.</div>
+      <div class="note info"><b>AI·디지털이 들어가기 좋은 자리</b>도입: 동기 유발 퀴즈, 사진·영상 비교 · 활동: 개별 속도 연습, 모둠 기록·투표 · 정리: 형성평가, 출구 질문</div>
+      <div class="note warn" style="margin-top:10px"><b>도구는 하는 일 하나만</b>25분 안에 만들려면 범위를 좁혀요. 나머지는 집에서 "고쳐 줘"로 이어 가면 돼요.</div>
     </div>
   </div>
 
-  <h2 class="sec">시간 배분</h2>
+  <h2 class="sec">실습 7 · 그 수업에 필요한 도구 만들기</h2>
+  <p class="small">먼저 꼭 만들어야 하는지 골라요. 고르면 아래에 프롬프트가 만들어져요.</p>
+  <div class="grid3" id="ways">
+    <button class="way" data-w="keep"><b>① 그대로 쓰기</b><span>이미 있는 도구로 충분하면 만들지 않기</span></button>
+    <button class="way" data-w="fix"><b>② 고쳐서 쓰기</b><span>5차시 게임을 내 차시 문제로</span></button>
+    <button class="way on" data-w="new"><b>③ 새로 만들기</b><span>맞는 게 없을 때 처음부터</span></button>
+  </div>
+  <div style="margin-top:14px">
+    <div id="wayKeep" hidden><div class="note ok"><b>그대로 쓰기 · 찾아보세요</b>주간 멈뭄미, 학교에서 쓰는 에듀테크 도구에서 이 장면에 맞는 도구를 찾아, 수업 흐름의 ★ 자리에 넣는 계획을 세워요.</div><div class="acts" style="margin-top:10px"><a class="go orange" href="https://mummummi.github.io/weekly/" target="_blank" rel="noopener">🐾 주간 멈뭄미 열기</a></div></div>
+    <div class="code-wrap" id="wayOutWrap"><button class="copy" data-copyfrom="dOut">복사</button><div class="code prompt" id="dOut"></div></div>
+  </div>
+
+<h2 class="sec">시간 배분</h2>
   <div class="timebar"><div style="flex:3;background:#46536B">부탁 3분</div><div style="flex:14;background:var(--navy2)">써 보고 · 고쳐 줘 14분</div><div style="flex:4;background:#C8342B">정답·내용 확인 4분</div><div style="flex:4;background:var(--orange)">저장·GitHub 4분</div></div>
   <p class="small" style="margin-top:8px">다 만들었으면 <a href="#ch-4">LV.4</a>처럼 index.html로 저장 → 새 저장소에 올리기.</p>
 </section>
 
 <!-- ================= 8 실습 8 ================= -->
-<section class="ch" id="c-8" data-i="8" data-name="실습 8 패들렛 공유">
-  <div class="chead"><div class="bigno">08</div><div><span class="lvchip" style="background:var(--c8)">LV.8 · 6차시</span><h1>실습 8 패들렛에 올리고 나누기</h1><p class="sub">연수가 끝나면 모두의 수업 아이디어 모음집 · 5분 + 갤러리 워크 15분</p></div><button class="done-btn" data-done="8">다 했어요</button></div>
+<section class="ch" id="c-8" data-i="8" data-name="실습 8 올리고 발표">
+  <div class="chead"><div class="bigno">08</div><div><span class="lvchip" style="background:var(--c8)">LV.8 · 6차시</span><h1>실습 8 올리고 발표하기</h1><p class="sub">연수가 끝나면 모두의 수업 아이디어 모음집 · 5분 + 갤러리 워크 15분</p></div><button class="done-btn" data-done="8">다 했어요</button></div>
 
   <div class="builder">
     <div class="form">
-      <label>제목 (학년 · 교과 · 도구 이름) <input type="text" id="pTitle" value="4학년 수학 · 분수 물고기 게임"></label>
-      <label>수업 장면 <input type="text" id="pScene" value="분수 단원 정리 10분, 크기 비교 복습"></label>
-      <label>고른 길 <select id="pWay"><option>고쳐서</option><option>새로</option><option>그대로</option></select></label>
+      <label>제목 (학년 · 교과 · 도구 이름) <input type="text" id="pTitle" value="2학년 수학 · 내 속도 7단 연습판"></label>
+      <label>수업 (차시 · 학습 목표) <input type="text" id="pGoal" value="「7단」 차시 · 7단을 이해하고 외울 수 있다"></label>
+      <label>쓰는 장면 · 왜 <input type="text" id="pScene" value="활동2 개별 연습 10분 · 아이마다 속도가 달라서"></label>
+      <label>고른 길 <select id="pWay"><option>새로</option><option>고쳐서</option><option>그대로</option></select></label>
       <label>주소 <input type="text" id="pUrl" placeholder="아이디.github.io/저장소이름"></label>
-      <label>한 줄 자랑 <input type="text" id="pBrag" value="틀리면 이유를 보여 줘요!"></label>
+      <label>한 줄 자랑 <input type="text" id="pBrag" value="다 맞히면 다음 단계로 올라가요!"></label>
     </div>
     <div>
       <div class="code-wrap"><button class="copy" data-copyfrom="pOut">복사</button><div class="code prompt" id="pOut"></div></div>
@@ -1025,35 +1032,39 @@ function game(){
 ['gSubj','gGoal','gFrame','gMission','gQ','gMine','gGrade','gDev','gLevel','gRole'].forEach(function(id){$(id).addEventListener('input',game);$(id).addEventListener('change',game);});
 
 /* ---------- 내 수업 ---------- */
-var way='fix';
+var way='new';
 function design(){
   $('wayKeep').hidden=way!=='keep';$('wayOutWrap').hidden=way==='keep';
-  var L;
+  var subj=v('dSubj')||'[학년·교과·차시]', goal=v('dGoal')||'[학습 목표]', L;
   if(way==='fix'){
-    L=["이 게임을 "+(v('dSubj')||'[내 학년·교과·단원]')+" 문제로 바꿔 줘.",
-       "· 쓰는 장면: "+v('dScene')+" · 해결하고 싶은 점: "+(v('dPain')||'-'),
+    L=["이 게임을 내 수업 "+subj+"에 맞게 바꿔 줘.",
+       "· 학습 목표: "+goal,
+       "· 수업 흐름: "+(v('dFlow')||'-')+" (★ 자리에서 쓴다)",
+       "· 해결하고 싶은 점: "+(v('dPain')||'-'),
        "· 꼭 넣을 기능 하나: "+(v('dCore')||'-'),
-       "· 미션 문제는 10개, 틀리면 정답과 이유도 보여 주고, 학생 이름은 입력받지 않는다.",
+       "· 미션 문제는 학습 목표에 맞게 10개, 틀리면 정답과 이유도 보여 주고, 학생 이름은 입력받지 않는다.",
        "물고기를 움직여 먹는 방식과 다른 부분은 그대로 둬."];
   } else {
-    L=["아래 수업 장면에 쓸 도구를 HTML 파일 하나로 만들어 줘.",
-       "· 학년·교과·단원: "+(v('dSubj')||''),
-       "· 쓰는 장면: "+v('dScene'),
-       "· 지금 불편한 점: "+(v('dPain')||''),
-       "· 오늘 만들 핵심 기능 하나: "+(v('dCore')||''),
-       "· 화면: "+v('dDev')+", 큰 글씨. 학생 이름은 입력받지 않는다",
+    L=["내 수업의 ★ 장면에서 쓸 도구를 HTML 파일 하나로 만들어 줘.",
+       "· 수업: "+subj,
+       "· 학습 목표: "+goal,
+       "· 수업 흐름: "+(v('dFlow')||'-'),
+       "· 지금 아쉬운 점: "+(v('dPain')||'-'),
+       "· 도구가 하는 일 하나: "+(v('dCore')||'-'),
+       "· 학습 목표에서 벗어나지 않게, 틀리면 정답과 이유를 한 줄로",
+       "· 화면: "+v('dDev')+", 큰 글씨, 학생이 읽기 쉬운 말. 학생 이름은 입력받지 않는다",
        "바로 실행해 볼 수 있게 미리보기로 보여 줘."];
   }
   setText('dOut',L.join("\n"));
 }
 [].forEach.call(document.querySelectorAll('.way'),function(b){b.addEventListener('click',function(){way=b.getAttribute('data-w');[].forEach.call(document.querySelectorAll('.way'),function(x){x.classList.toggle('on',x===b)});design();});});
-['dSubj','dScene','dPain','dCore','dDev'].forEach(function(id){$(id).addEventListener('input',design);$(id).addEventListener('change',design);});
+['dSubj','dGoal','dFlow','dPain','dCore','dDev'].forEach(function(id){$(id).addEventListener('input',design);$(id).addEventListener('change',design);});
 
 /* ---------- 패들렛 ---------- */
 function post(){
-  setText('pOut',["제목: "+v('pTitle'),"수업 장면: "+v('pScene'),"고른 길: "+v('pWay'),"주소: "+(v('pUrl')||'(내 주소)'),"한 줄 자랑: "+v('pBrag')].join("\n"));
+  setText('pOut',["제목: "+v('pTitle'),"수업: "+v('pGoal'),"쓰는 장면: "+v('pScene'),"고른 길: "+v('pWay'),"주소: "+(v('pUrl')||'(내 주소)'),"한 줄 자랑: "+v('pBrag')].join("\n"));
 }
-['pTitle','pScene','pWay','pUrl','pBrag'].forEach(function(id){$(id).addEventListener('input',post);$(id).addEventListener('change',post);});
+['pTitle','pGoal','pScene','pWay','pUrl','pBrag'].forEach(function(id){$(id).addEventListener('input',post);$(id).addEventListener('change',post);});
 
 /* ---------- GitHub 주소 ---------- */
 function gh(){
